@@ -571,5 +571,16 @@ Also - I think we should do _all_ of this development work in the `cidc-api-gae`
 - **How can we define "confidence" in practice when it comes to evaluating the production-readiness of a relational data model?**
 - **Are there better alternatives to the solutions proposed above?**
 - **Have any key system requirements been glaringly omitted?**
+-- Updates and modifications <span style="color:red">How to do them???</span>.
 - **Does this migration definitely reduce the net complexity of the CIDC metadata management system?**
 - **What sort of developer documentation is missing from the existing system that we want to ensure we have for the new system?**
+
+
+### updates and modifications 
+I think this process is where we are also seeing trouble with our existing setup. Manual editing is inappropriate as we've seen that can lead to inconsistencies.
+
+Given that our system (to the end user) transacts on a "manifest" level, i.e. a spreadsheet (shipping, assay, analysis) causes data to be added to the system. I would strongly prefer if we could have a way to recall a "spreadsheet" which would remove all derivative data. Then we could re-add a modified spreadsheet to make corrections.
+
+I.e. when bad data is inserted we correct it by DELETING the whole batch and re-inserting by loading a corrected spreadsheet.
+
+Is this possible?
