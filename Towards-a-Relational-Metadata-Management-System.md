@@ -510,6 +510,12 @@ This process requires roughly two steps:
 
 2. **Insert the db records**. Following the insertion order determined in step 1, try to insert the records one-by-one, catching any exceptions encountered, until all record inserts have been attempted. If no exceptions were encountered, the metadata was successfully ingested. If any exceptions were encountered, rollback all successful inserts and return the list of exceptions as validation errors. _Open question: what PostgreSQL locking is required to make this validate-by-inserting process safe?_
 
+   _**Pasha's comment:**_ 
+   * my understanding that it should rather be an `upsert`  - because some objects/records might be already present, e.g. a participant for a new sample might already be created by some previous upload.
+   * `validate-by-inserting` in one transaction should be "safe" in PG, as in: atomic. Or were you taking about some other safety? 
+
+
+
 ## Generating documentation about the data model
 
 SQLAlchemy `Column`s support a `doc` attribute for storing descriptions, and we should be able to use these to document fields on different entities in the same manner as we use JSON schema `description`s:
@@ -584,3 +590,5 @@ Given that our system (to the end user) transacts on a "manifest" level, i.e. a 
 I.e. when bad data is inserted we correct it by DELETING the whole batch and re-inserting by loading a corrected spreadsheet.
 
 Is this possible?
+
+   **_Pasha's comment: DELETING or "redo the spreadsheet wholly" - sql has (and PG supports) `on delete cascade` - so i.e. when an upload_job/manifest gets deleted / re-uploaded (with the same id) code could do just delete for this manifest and all db records referring it should be deleted in a cascading way automatically._**
